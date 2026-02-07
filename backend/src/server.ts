@@ -6,6 +6,7 @@ import dotenv from 'dotenv';
 import rateLimit from 'express-rate-limit';
 import { connectDB } from './config/database';
 import surahRoutes from './routes/surah.routes';
+import juzRoutes from './routes/juz.routes';
 
 // load enviroment variables
 dotenv.config()
@@ -42,6 +43,7 @@ const limiter = rateLimit({
   max: 100, // 100 requests per IP
   message: 'Too many requests, please try again later'
 });
+
 app.use('/api/', limiter);
 
 // ============================================
@@ -58,6 +60,7 @@ app.get('/health', (req: Request, res: Response) => {
 });
 
 app.use('/api/surahs', surahRoutes);
+app.use('/api/juz', juzRoutes);
 
 // 404 handler
 app.use((req: Request, res: Response) => {

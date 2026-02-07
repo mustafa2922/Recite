@@ -11,7 +11,7 @@ interface AyahAttributes {
   textArabic: string;     // Arabic text
   textUthmani: string;    // Uthmani script
   pageNumber?: number;    // Optional: Mushaf page
-  juzNumber?: number;     // Optional: Juz number
+  juzNumber?: number | null;     // Optional: Juz number
   createdAt?: Date;
   updatedAt?: Date;
 }
